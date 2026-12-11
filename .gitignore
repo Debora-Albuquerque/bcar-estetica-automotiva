@@ -1,0 +1,12 @@
+# Dependências e build
+node_modules/
+dist/
+
+# Variáveis de ambiente e sistema
+.env
+.env.*
+.DS_Store
+
+# Insumos locais (não enviados para produção)
+/referencias/
+/fotos/
