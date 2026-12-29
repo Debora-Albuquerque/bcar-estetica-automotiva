@@ -1,7 +1,9 @@
-import { MapPin, Clock, Phone, Instagram } from 'lucide-react';
+import { MapPin, Clock, Phone, Instagram, ExternalLink } from 'lucide-react';
 import {
   DEMO_INSTAGRAM_LABEL,
   DEMO_PHONE_LABEL,
+  GOOGLE_MAPS_DIRECT_URL,
+  GOOGLE_MAPS_EMBED_URL,
   STUDIO_ADDRESS,
 } from '../constants/media';
 
@@ -23,6 +25,15 @@ export default function Footer() {
               <div>
                 <p className="text-[16px] font-semibold text-white">Endereço</p>
                 <p className="text-[16px] text-[#D1D5DB]">{STUDIO_ADDRESS}</p>
+                <a
+                  href={GOOGLE_MAPS_DIRECT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 mt-1.5 text-[14px] font-medium text-[#F59E0B] hover:text-[#FBBF24] transition-colors"
+                >
+                  <span>Abrir no Google Maps</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                </a>
               </div>
             </div>
 
@@ -51,6 +62,17 @@ export default function Footer() {
                 <p className="text-[16px] text-[#D1D5DB]">{DEMO_INSTAGRAM_LABEL}</p>
               </div>
             </div>
+          </div>
+
+          <div className="mt-6 w-full rounded-xl overflow-hidden border border-[#262B36] bg-[#161920]">
+            <iframe
+              title="Mapa de localização em Mogi das Cruzes - SP"
+              src={GOOGLE_MAPS_EMBED_URL}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full h-[240px] sm:h-[280px] border-0 grayscale contrast-125 opacity-90 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+              allowFullScreen
+            />
           </div>
         </div>
 

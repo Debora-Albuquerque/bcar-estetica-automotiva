@@ -1,6 +1,10 @@
 export const DEMO_CONTACT_URL = '#localizacao';
 
 export const STUDIO_ADDRESS = 'Endereço ilustrativo, Mogi das Cruzes - SP';
+export const GOOGLE_MAPS_EMBED_URL =
+  'https://maps.google.com/maps?q=Mogi%20das%20Cruzes%20-%20SP&t=&z=13&ie=UTF8&iwloc=&output=embed';
+export const GOOGLE_MAPS_DIRECT_URL =
+  'https://www.google.com/maps/search/?api=1&query=Mogi+das+Cruzes,+SP';
 export const DEMO_PHONE_LABEL = 'Contato de demonstração (sem atendimento real)';
 export const DEMO_INSTAGRAM_LABEL = '@bcarestetica (perfil ilustrativo)';
 
