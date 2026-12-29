@@ -52,7 +52,7 @@ export default function Hero() {
               className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#0B0D10] font-semibold text-[16px] transition-all duration-200 shadow-accent"
             >
               <MessageCircle className="w-5 h-5 shrink-0" />
-              <span>Pedir orçamento</span>
+              <span>Solicitar orçamento</span>
             </a>
 
             <a
