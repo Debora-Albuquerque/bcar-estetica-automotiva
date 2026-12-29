@@ -1,11 +1,10 @@
 import { MapPin, Clock, Phone, Instagram, MessageCircle, ExternalLink } from 'lucide-react';
 import {
-  DEFAULT_WHATSAPP_URL,
+  DEMO_CONTACT_URL,
+  DEMO_INSTAGRAM_LABEL,
+  DEMO_PHONE_LABEL,
   GOOGLE_MAPS_DIRECT_URL,
   GOOGLE_MAPS_EMBED_URL,
-  INSTAGRAM_HANDLE,
-  INSTAGRAM_URL,
-  PHONE_DISPLAY,
   STUDIO_ADDRESS,
 } from '../constants/media';
 
@@ -46,14 +45,7 @@ export default function Footer() {
                 <Phone className="w-5 h-5 text-[#F59E0B] shrink-0 mt-1" />
                 <div>
                   <p className="text-sm font-semibold text-white">Telefone / WhatsApp</p>
-                  <a
-                    href={DEFAULT_WHATSAPP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm sm:text-base text-[#9CA3AF] hover:text-[#F59E0B] transition-colors"
-                  >
-                    {PHONE_DISPLAY}
-                  </a>
+                  <p className="text-sm sm:text-base text-[#9CA3AF]">{DEMO_PHONE_LABEL}</p>
                 </div>
               </div>
 
@@ -61,23 +53,14 @@ export default function Footer() {
                 <Instagram className="w-5 h-5 text-[#F59E0B] shrink-0 mt-1" />
                 <div>
                   <p className="text-sm font-semibold text-white">Instagram</p>
-                  <a
-                    href={INSTAGRAM_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm sm:text-base text-[#9CA3AF] hover:text-[#F59E0B] transition-colors"
-                  >
-                    {INSTAGRAM_HANDLE}
-                  </a>
+                  <p className="text-sm sm:text-base text-[#9CA3AF]">{DEMO_INSTAGRAM_LABEL}</p>
                 </div>
               </div>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <a
-                href={DEFAULT_WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={DEMO_CONTACT_URL}
                 className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#0B0D10] font-semibold text-sm sm:text-base transition-all duration-200 shadow-accent"
               >
                 <MessageCircle className="w-5 h-5 shrink-0" />
@@ -95,9 +78,7 @@ export default function Footer() {
               </a>
 
               <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={DEMO_CONTACT_URL}
                 className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-[#262B36] bg-[#161920] hover:border-[#F59E0B] hover:text-[#F59E0B] text-white font-medium text-sm sm:text-base transition-all duration-200"
               >
                 <Instagram className="w-4 h-4 shrink-0" />
@@ -108,7 +89,7 @@ export default function Footer() {
 
           <div className="w-full rounded-xl overflow-hidden border border-[#262B36] bg-[#161920] min-h-[300px] sm:min-h-[360px]">
             <iframe
-              title="Mapa de localização da BCar Estética Automotiva em Mogi das Cruzes"
+              title="Mapa de localização em Mogi das Cruzes - SP"
               src={GOOGLE_MAPS_EMBED_URL}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -128,7 +109,7 @@ export default function Footer() {
             </span>
           </div>
           <p className="text-xs sm:text-sm text-[#6B7280]">
-            &copy; 2026 BCar Estética Automotiva. Todos os direitos reservados.
+            Site demonstrativo. Empresa e dados fictícios.
           </p>
         </div>
       </div>

@@ -3,58 +3,48 @@ import { MEDIA_ASSETS } from '../constants/media';
 
 const PILLARS = [
   {
-    title: 'Estúdio Climatizado e Iluminado',
+    title: 'Estúdio fechado',
     description:
-      'Baia fechada com iluminação técnica multi-espectro para revelar e corrigir até as micro-imperfeições invisíveis à luz comum.',
+      'Baia iluminada e controlada para aplicar películas e revestimentos com precisão.',
   },
   {
-    title: 'Atendimento Exclusivo com Hora Marcada',
+    title: 'Atendimento com hora marcada',
     description:
-      'Dedicação integral ao seu veículo, sem filas, sem pressa e com pré-avaliação presencial ou por fotos via WhatsApp.',
+      'Dedicação exclusiva ao veículo mediante agendamento prévio.',
   },
   {
-    title: 'Inspeção Técnica Transparente',
+    title: 'Medição do verniz',
     description:
-      'Medição digital da espessura do verniz antes de qualquer polimento, garantindo segurança total para a pintura original.',
-  },
-  {
-    title: 'Facilidade no Pagamento e Garantia',
-    description:
-      'Garantia formal nos serviços de proteção e parcelamento facilitado em até 10x sem juros no cartão de crédito.',
+      'Inspeção da espessura da pintura antes de iniciar o polimento técnico.',
   },
 ];
 
 export default function Differentials() {
   return (
-    <section id="diferenciais" className="bg-[#11141A] py-16 sm:py-24 border-y border-[#262B36]">
+    <section id="diferenciais" className="bg-[#11141A] py-6 lg:py-8 border-y border-[#262B36]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold tracking-widest uppercase bg-amber-500/10 border border-amber-500/30 text-[#F59E0B] mb-4">
-              PADRÃO BCAR DE QUALIDADE
-            </span>
-
-            <h2 className="font-heading font-extrabold text-2xl sm:text-4xl text-white leading-tight mb-4">
-              Cuidado artesanal onde cada milímetro importa
+            <h2 className="font-heading font-extrabold text-[22px] lg:text-[30px] text-white leading-tight mb-3">
+              Cuidado técnico em cada etapa
             </h2>
 
-            <p className="text-base text-[#9CA3AF] leading-relaxed mb-8 max-w-2xl">
-              Diferente de lava-rápidos convencionais, trabalhamos em estúdio fechado para
-              entregar previsibilidade, segurança técnica e acabamento impecável.
+            <p className="text-[17px] lg:text-[19px] text-[#D1D5DB] leading-relaxed mb-6 max-w-2xl">
+              Processos planejados para preservar o acabamento original do veículo.
             </p>
 
-            <div className="space-y-5">
+            <div className="space-y-3.5">
               {PILLARS.map((pillar) => (
                 <div
                   key={pillar.title}
-                  className="flex items-start gap-4 p-4 rounded-xl bg-[#161920] border border-[#262B36]"
+                  className="flex items-start gap-3.5 p-4 rounded-xl bg-[#161920] border border-[#262B36]"
                 >
-                  <CheckCircle2 className="w-6 h-6 text-[#F59E0B] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-[#F59E0B] shrink-0 mt-1" />
                   <div>
-                    <h3 className="font-heading font-bold text-base sm:text-lg text-white mb-1">
+                    <h3 className="font-heading font-bold text-[17px] lg:text-[19px] text-white mb-1">
                       {pillar.title}
                     </h3>
-                    <p className="text-sm text-[#9CA3AF] leading-relaxed">
+                    <p className="text-[16px] text-[#D1D5DB] leading-relaxed">
                       {pillar.description}
                     </p>
                   </div>
@@ -69,16 +59,16 @@ export default function Differentials() {
                 src={MEDIA_ASSETS.differentials.src}
                 alt={MEDIA_ASSETS.differentials.alt}
                 loading="lazy"
-                className="w-full aspect-[4/3] max-h-[360px] object-cover object-center"
+                className="w-full aspect-[4/3] max-h-[340px] object-cover object-center"
               />
               <div
-                className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B0D10]/90 to-transparent"
+                className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B0D10]/90 to-transparent"
                 aria-hidden="true"
               />
-              <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#0B0D10]/90 backdrop-blur-md border border-[#262B36]">
+              <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#0B0D10]/90 backdrop-blur-md border border-[#262B36]">
                 <Gauge className="w-5 h-5 text-[#F59E0B] shrink-0" />
-                <span className="text-xs sm:text-sm font-medium text-white">
-                  Equipamentos RUPES &amp; Iluminação Técnica
+                <span className="text-[13px] font-medium text-white">
+                  Iluminação técnica de estúdio
                 </span>
               </div>
             </div>
