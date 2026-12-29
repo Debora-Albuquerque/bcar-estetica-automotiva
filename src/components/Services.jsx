@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Shield,
   Sparkles,
@@ -7,126 +8,152 @@ import {
   Cog,
   Sun,
   Wind,
-  ArrowRight,
+  ChevronDown,
+  MessageCircle,
 } from 'lucide-react';
-import { buildWhatsAppUrl } from '../constants/media';
+import { DEMO_CONTACT_URL } from '../constants/media';
 
 const SERVICES = [
   {
     icon: Shield,
-    title: 'Vitrificação de Pintura (Ceramic Coating)',
-    description:
-      'Escudo cerâmico de alta dureza contra raios UV, seiva de árvores, fezes de aves e micro-riscos, entregando brilho profundo e hidrorepelência extrema que facilita cada lavagem.',
-    whatsappText:
-      'Olá! Gostaria de um orçamento para Vitrificação de Pintura na BCar.',
+    title: 'Vitrificação de Pintura',
+    description: 'Camada cerâmica que protege o verniz e facilita a limpeza diária.',
   },
   {
     icon: Sparkles,
-    title: 'Polimento Técnico em Múltiplos Estágios',
-    description:
-      'Correção precisa do verniz com foco na preservação da camada original. Remove marcas de lavagem malfeita, teias de aranha e hologramas, devolvendo reflexo de espelho à lataria.',
-    whatsappText:
-      'Olá! Gostaria de um orçamento para Polimento Técnico na BCar.',
+    title: 'Polimento Técnico',
+    description: 'Correção do verniz para remover micro-riscos, marcas de lavagem e hologramas.',
   },
   {
     icon: Layers,
     title: 'PPF (Paint Protection Film)',
-    description:
-      'Película transparente em TPU com tecnologia autorregenerativa ativada pelo calor. Blinda para-choques, capô, retrovisores e faróis contra pedriscos de estrada, batidas de porta e arranhões.',
-    whatsappText:
-      'Olá! Gostaria de um orçamento para aplicação de PPF na BCar.',
+    description: 'Película transparente que protege para-choques, capô e faróis contra pedriscos.',
   },
   {
     icon: Droplets,
-    title: 'Lavagem & Higienização Externa Detalhada',
-    description:
-      'Pré-lavagem com espuma ativa snow foam pH neutro, descontaminação ferrosa e de seiva, limpeza minuciosa de emblemas, frisos, caixas de roda e proteção de plásticos externos sem riscos na pintura.',
-    whatsappText:
-      'Olá! Gostaria de um orçamento para Lavagem e Higienização Externa Detalhada na BCar.',
+    title: 'Higienização Externa',
+    description: 'Pré-lavagem com espuma, descontaminação da pintura e limpeza detalhada das rodas.',
   },
   {
     icon: Armchair,
-    title: 'Higienização Interna Completa',
-    description:
-      'Limpeza profunda com extratora profissional e vaporização de bancos em couro ou tecido, teto, carpetes, cintos de segurança e painéis, finalizada com hidratação fosca de toque seco.',
-    whatsappText:
-      'Olá! Gostaria de um orçamento para Higienização Interna Completa na BCar.',
+    title: 'Higienização Interna',
+    description: 'Limpeza profunda de bancos, teto, carpetes e painel com acabamento fosco.',
   },
   {
     icon: Cog,
-    title: 'Detalhamento de Motor & Rodas',
-    description:
-      'Limpeza técnica segura do cofre do motor a seco e vapor sem encharcar conectores eletrônicos, associada à descontaminação de pinças, cubos e rodas com proteção anticorrosiva.',
-    whatsappText:
-      'Olá! Gostaria de um orçamento para Detalhamento de Motor e Rodas na BCar.',
+    title: 'Motor e Rodas',
+    description: 'Limpeza técnica do cofre do motor e descontaminação de pinças e rodas.',
   },
   {
     icon: Sun,
-    title: 'Revitalização e Proteção de Faróis',
-    description:
-      'Lixamento técnico escalonado, polimento óptico e aplicação de selante UV para eliminar o amarelado e a opacidade das lentes, restaurando a estética frontal e a segurança na condução noturna.',
-    whatsappText:
-      'Olá! Gostaria de um orçamento para Revitalização de Faróis na BCar.',
+    title: 'Revitalização de Faróis',
+    description: 'Polimento óptico e proteção UV para reduzir o amarelado das lentes.',
   },
   {
     icon: Wind,
-    title: 'Oxi-sanitização e Ar-Condicionado',
-    description:
-      'Descontaminação completa da cabine e dos dutos de ventilação com gerador de ozônio, eliminando fungos, ácaros, bactérias e odores persistentes de cigarro, mofo ou transporte de pets.',
-    whatsappText:
-      'Olá! Gostaria de um orçamento para Oxi-sanitização na BCar.',
+    title: 'Oxi-sanitização',
+    description: 'Ajuda a reduzir odores na cabine e no ar-condicionado.',
   },
 ];
 
 export default function Services() {
+  const [openIndex, setOpenIndex] = useState(0);
+
+  const toggleItem = (index) => {
+    setOpenIndex((prev) => (prev === index ? null : index));
+  };
+
   return (
-    <section id="servicos" className="bg-[#0B0D10] py-16 sm:py-24">
+    <section id="servicos" className="bg-[#0B0D10] py-6 lg:py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold tracking-widest uppercase bg-amber-500/10 border border-amber-500/30 text-[#F59E0B] mb-4">
-            NOSSAS ESPECIALIDADES
-          </span>
-          <h2 className="font-heading font-extrabold text-2xl sm:text-4xl text-white leading-tight mb-4">
-            Soluções Completas para o Seu Veículo
+        <div className="text-center max-w-2xl mx-auto mb-6 lg:mb-8">
+          <h2 className="font-heading font-extrabold text-[22px] lg:text-[30px] text-white leading-tight mb-2">
+            Soluções para o seu veículo
           </h2>
-          <p className="text-base text-[#9CA3AF] leading-relaxed">
-            Da higienização detalhada interna e externa até proteções cerâmicas e PPF:
-            protocolos sob medida para valorizar cada centímetro do seu carro.
+          <p className="text-[17px] lg:text-[19px] text-[#D1D5DB] leading-relaxed">
+            Procedimentos de proteção, correção de pintura e higienização interna e externa.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        {/* Celular: lista em acordeão */}
+        <div className="md:hidden space-y-2.5">
+          {SERVICES.map((service, index) => {
+            const Icon = service.icon;
+            const isOpen = openIndex === index;
+            return (
+              <div
+                key={service.title}
+                className="bg-[#161920] border border-[#262B36] rounded-xl overflow-hidden"
+              >
+                <button
+                  type="button"
+                  onClick={() => toggleItem(index)}
+                  aria-expanded={isOpen}
+                  className="w-full min-h-[48px] px-4 py-3 flex items-center justify-between gap-3 text-left"
+                >
+                  <span className="flex items-center gap-3">
+                    <Icon className="w-5 h-5 text-[#F59E0B] shrink-0" />
+                    <span className="font-heading font-bold text-[16px] text-white">
+                      {service.title}
+                    </span>
+                  </span>
+                  <ChevronDown
+                    className={`w-5 h-5 text-[#D1D5DB] shrink-0 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-[#F59E0B]' : ''
+                    }`}
+                  />
+                </button>
+
+                {isOpen && (
+                  <div className="px-4 pb-4 pt-1 border-t border-[#262B36]/80">
+                    <p className="text-[16px] text-[#D1D5DB] leading-relaxed mb-3">
+                      {service.description}
+                    </p>
+                    <a
+                      href={DEMO_CONTACT_URL}
+                      className="min-h-[44px] inline-flex items-center gap-2 text-[16px] font-semibold text-[#F59E0B] hover:text-[#D97706]"
+                    >
+                      <MessageCircle className="w-4 h-4 shrink-0" />
+                      <span>Pedir orçamento</span>
+                    </a>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop / Tablet: grade compacta */}
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
           {SERVICES.map((service) => {
             const Icon = service.icon;
             return (
               <article
                 key={service.title}
-                className="group flex flex-col justify-between bg-[#161920] hover:bg-[#1C2029] border border-[#262B36] hover:border-amber-500/40 rounded-xl p-6 transition-all duration-300 hover:-translate-y-1"
+                className="bg-[#161920] border border-[#262B36] hover:border-amber-500/40 rounded-xl p-5 transition-colors duration-200"
               >
-                <div>
-                  <div className="w-12 h-12 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-center justify-center mb-5">
-                    <Icon className="w-6 h-6 text-[#F59E0B]" />
-                  </div>
-                  <h3 className="font-heading font-bold text-lg text-white mb-3">
-                    {service.title}
-                  </h3>
-                  <p className="text-sm text-[#9CA3AF] leading-relaxed mb-6">
-                    {service.description}
-                  </p>
+                <div className="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-center justify-center mb-3.5">
+                  <Icon className="w-5 h-5 text-[#F59E0B]" />
                 </div>
-
-                <a
-                  href={buildWhatsAppUrl(service.whatsappText)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[48px] inline-flex items-center gap-2 text-sm font-semibold text-[#F59E0B] hover:text-[#D97706] transition-colors pt-2 border-t border-[#262B36]"
-                >
-                  <span>Solicitar orçamento</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </a>
+                <h3 className="font-heading font-bold text-[17px] lg:text-[19px] text-white mb-2">
+                  {service.title}
+                </h3>
+                <p className="text-[16px] text-[#D1D5DB] leading-relaxed">
+                  {service.description}
+                </p>
               </article>
             );
           })}
+        </div>
+
+        <div className="mt-6 lg:mt-8 flex justify-center">
+          <a
+            href={DEMO_CONTACT_URL}
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#0B0D10] font-semibold text-[16px] transition-all duration-200 shadow-accent"
+          >
+            <MessageCircle className="w-5 h-5 shrink-0" />
+            <span>Pedir orçamento</span>
+          </a>
         </div>
       </div>
     </section>

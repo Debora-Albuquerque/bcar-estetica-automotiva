@@ -4,7 +4,6 @@ import AuthorityBar from './components/AuthorityBar';
 import Services from './components/Services';
 import Differentials from './components/Differentials';
 import Gallery from './components/Gallery';
-import Testimonials from './components/Testimonials';
 import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
 
@@ -18,7 +17,6 @@ export default function App() {
         <Services />
         <Differentials />
         <Gallery />
-        <Testimonials />
       </main>
       <Footer />
       <WhatsAppFloat />
